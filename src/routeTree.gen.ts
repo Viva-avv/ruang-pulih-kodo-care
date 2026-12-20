@@ -10,33 +10,125 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/_admin'
+import { Route as ClientRouteImport } from './routes/_client'
+import { Route as AdminStatistikRouteImport } from './routes/_admin/statistik'
+import { Route as AdminVerifikasiRouteImport } from './routes/_admin/verifikasi'
+import { Route as ClientDashboardRouteImport } from './routes/_client/dashboard'
+import { Route as ClientPsikologRouteImport } from './routes/_client/psikolog'
+import { Route as ClientRiwayatRouteImport } from './routes/_client/riwayat'
+import { Route as ClientSuasanaHatiRouteImport } from './routes/_client/suasana-hati'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/_admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientRoute = ClientRouteImport.update({
+  id: '/_client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStatistikRoute = AdminStatistikRouteImport.update({
+  id: '/statistik',
+  path: '/statistik',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminVerifikasiRoute = AdminVerifikasiRouteImport.update({
+  id: '/verifikasi',
+  path: '/verifikasi',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ClientDashboardRoute = ClientDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientPsikologRoute = ClientPsikologRouteImport.update({
+  id: '/psikolog',
+  path: '/psikolog',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientRiwayatRoute = ClientRiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientSuasanaHatiRoute = ClientSuasanaHatiRouteImport.update({
+  id: '/suasana-hati',
+  path: '/suasana-hati',
+  getParentRoute: () => ClientRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/statistik': typeof AdminStatistikRoute
+  '/verifikasi': typeof AdminVerifikasiRoute
+  '/dashboard': typeof ClientDashboardRoute
+  '/psikolog': typeof ClientPsikologRoute
+  '/riwayat': typeof ClientRiwayatRoute
+  '/suasana-hati': typeof ClientSuasanaHatiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/statistik': typeof AdminStatistikRoute
+  '/verifikasi': typeof AdminVerifikasiRoute
+  '/dashboard': typeof ClientDashboardRoute
+  '/psikolog': typeof ClientPsikologRoute
+  '/riwayat': typeof ClientRiwayatRoute
+  '/suasana-hati': typeof ClientSuasanaHatiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_admin': typeof AdminRouteWithChildren
+  '/_client': typeof ClientRouteWithChildren
+  '/_admin/statistik': typeof AdminStatistikRoute
+  '/_admin/verifikasi': typeof AdminVerifikasiRoute
+  '/_client/dashboard': typeof ClientDashboardRoute
+  '/_client/psikolog': typeof ClientPsikologRoute
+  '/_client/riwayat': typeof ClientRiwayatRoute
+  '/_client/suasana-hati': typeof ClientSuasanaHatiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/statistik'
+    | '/verifikasi'
+    | '/dashboard'
+    | '/psikolog'
+    | '/riwayat'
+    | '/suasana-hati'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/statistik'
+    | '/verifikasi'
+    | '/dashboard'
+    | '/psikolog'
+    | '/riwayat'
+    | '/suasana-hati'
+  id:
+    | '__root__'
+    | '/'
+    | '/_admin'
+    | '/_client'
+    | '/_admin/statistik'
+    | '/_admin/verifikasi'
+    | '/_client/dashboard'
+    | '/_client/psikolog'
+    | '/_client/riwayat'
+    | '/_client/suasana-hati'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  ClientRoute: typeof ClientRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +140,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_admin': {
+      id: '/_admin'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_client': {
+      id: '/_client'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_admin/statistik': {
+      id: '/_admin/statistik'
+      path: '/statistik'
+      fullPath: '/statistik'
+      preLoaderRoute: typeof AdminStatistikRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/verifikasi': {
+      id: '/_admin/verifikasi'
+      path: '/verifikasi'
+      fullPath: '/verifikasi'
+      preLoaderRoute: typeof AdminVerifikasiRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_client/dashboard': {
+      id: '/_client/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof ClientDashboardRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/_client/psikolog': {
+      id: '/_client/psikolog'
+      path: '/psikolog'
+      fullPath: '/psikolog'
+      preLoaderRoute: typeof ClientPsikologRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/_client/riwayat': {
+      id: '/_client/riwayat'
+      path: '/riwayat'
+      fullPath: '/riwayat'
+      preLoaderRoute: typeof ClientRiwayatRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/_client/suasana-hati': {
+      id: '/_client/suasana-hati'
+      path: '/suasana-hati'
+      fullPath: '/suasana-hati'
+      preLoaderRoute: typeof ClientSuasanaHatiRouteImport
+      parentRoute: typeof ClientRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminStatistikRoute: typeof AdminStatistikRoute
+  AdminVerifikasiRoute: typeof AdminVerifikasiRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminStatistikRoute: AdminStatistikRoute,
+  AdminVerifikasiRoute: AdminVerifikasiRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface ClientRouteChildren {
+  ClientDashboardRoute: typeof ClientDashboardRoute
+  ClientPsikologRoute: typeof ClientPsikologRoute
+  ClientRiwayatRoute: typeof ClientRiwayatRoute
+  ClientSuasanaHatiRoute: typeof ClientSuasanaHatiRoute
+}
+
+const ClientRouteChildren: ClientRouteChildren = {
+  ClientDashboardRoute: ClientDashboardRoute,
+  ClientPsikologRoute: ClientPsikologRoute,
+  ClientRiwayatRoute: ClientRiwayatRoute,
+  ClientSuasanaHatiRoute: ClientSuasanaHatiRoute,
+}
+
+const ClientRouteWithChildren =
+  ClientRoute._addFileChildren(ClientRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  ClientRoute: ClientRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

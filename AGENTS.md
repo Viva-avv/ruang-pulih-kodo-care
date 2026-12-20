@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App state is mock and in memory: seed data in `src/lib/mock-data.ts`, state in `src/lib/app-store.tsx`, pure state rules in `src/lib/store-logic.ts` (tested in `src/test`). Why: the user asked for no real backend.
+- Client pages live under the pathless `_client` layout and admin pages under `_admin`; each layout checks the mock role. Why: one place per role for navigation and access.
+- Kodo is the inline SVG component `src/components/kodo.tsx`; reuse it for mascot and mood faces. Why: one drawing keeps the mascot consistent.
